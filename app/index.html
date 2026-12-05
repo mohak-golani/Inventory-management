@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock reservation and dispatch</title>
+  <link rel="stylesheet" href="/ui/assets/dashboard.css">
+  <script src="/ui/assets/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-content">
+      <div>
+        <h1>Stock reservation and dispatch</h1>
+        <p><strong>M-01</strong> · 300 × 200 × 150 mm corrugated box · Warehouse W-01</p>
+      </div>
+      <div class="identity">
+        <label for="user">Demo role</label>
+        <select id="user">
+          <option value="sales1">Sales (sales1)</option>
+          <option value="warehouse1">Warehouse (warehouse1)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="stock-section" aria-labelledby="stock-title">
+      <div class="section-heading">
+        <h2 id="stock-title">Stock overview</h2>
+        <button id="refresh" class="secondary" type="button">Refresh data</button>
+      </div>
+      <p id="data-status" role="status" hidden></p>
+      <dl class="stock-grid" id="stock">
+        <div class="stock-card available"><dt>Available</dt><dd data-stock="available">—</dd></div>
+        <div class="stock-card"><dt>On hand</dt><dd data-stock="on_hand">—</dd></div>
+        <div class="stock-card"><dt>Reserved</dt><dd data-stock="reserved">—</dd></div>
+        <div class="stock-card"><dt>Quality held</dt><dd data-stock="quality_held">—</dd></div>
+      </dl>
+    </section>
+
+    <div class="work-grid">
+      <section class="panel action-panel" aria-labelledby="action-title">
+        <div class="panel-heading">
+          <h2 id="action-title">New order action</h2>
+          <p id="role-help"></p>
+        </div>
+        <form id="order-action">
+          <fieldset id="action-fields" disabled>
+            <div class="field">
+              <label for="action">Action</label>
+              <select id="action"></select>
+            </div>
+            <div class="field" id="existing-order">
+              <label for="order">Order</label>
+              <select id="order" required></select>
+            </div>
+            <div class="field" id="order-total" hidden>
+              <label for="ordered-qty">Total ordered units</label>
+              <input id="ordered-qty" type="number" min="1" max="9007199254740991" step="1" required disabled>
+            </div>
+            <div class="field">
+              <label for="quantity" id="quantity-label">Quantity</label>
+              <input id="quantity" type="number" min="1" max="9007199254740991" step="1" required aria-describedby="quantity-help">
+              <small id="quantity-help"></small>
+            </div>
+            <button class="primary" id="submit-action" type="submit">Reserve stock</button>
+            <small id="id-help">A request ID is assigned when the action is accepted.</small>
+          </fieldset>
+        </form>
+        <div id="action-feedback" class="feedback" hidden>
+          <p id="action-status" role="status"></p>
+          <p id="action-result" hidden></p>
+          <details id="replay-balances" hidden>
+            <summary>Original and current balances</summary>
+            <pre></pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="orders-title">
+        <div class="panel-heading">
+          <h2 id="orders-title">Orders</h2>
+          <p>Select an order ID to use it in the action form.</p>
+        </div>
+        <div class="table-scroll">
+          <table aria-label="Order balances">
+            <thead>
+              <tr><th>Order</th><th>Ordered</th><th>Reserved</th><th>Dispatched</th><th>Cancelled</th><th>Open</th></tr>
+            </thead>
+            <tbody id="orders"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel audit-panel" aria-labelledby="audit-title">
+      <div class="panel-heading">
+        <h2 id="audit-title">Audit history</h2>
+      </div>
+      <p id="audit-empty" class="empty" hidden>No accepted actions yet.</p>
+      <div id="audit-table" class="table-scroll" hidden>
+        <table aria-label="Accepted stock actions, newest first">
+          <thead>
+            <tr><th>Request ID</th><th>Action</th><th>Order</th><th>Quantity</th><th>Actor</th><th>On hand after</th><th>Reserved after</th><th>Time (UTC)</th></tr>
+          </thead>
+          <tbody id="audit"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer><a href="/docs">API documentation</a></footer>
+  </main>
+</body>
+</html>
